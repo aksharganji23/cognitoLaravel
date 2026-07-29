@@ -15,8 +15,7 @@ Route::get('/', function (Request $request) {
         'redirect_uri' => 'https://cognito1.ddns.net',
     ]);
 
-    $decodedResponse = json_decode($response);
-    $accessToken = $decodedResponse->access_token;
+    dd($response->status(), $response->body(), $response->json());
     $Userinforesponse = Http::asForm()->withHeaders([
         'Content-Type' => 'application/x-www-form-urlencoded',
         'Authorization' => 'Bearer ' . $accessToken
