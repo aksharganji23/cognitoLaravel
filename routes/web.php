@@ -12,7 +12,7 @@ Route::get('/', function (Request $request) {
     ])->post('https://us-east-1nmxjrh03z.auth.us-east-1.amazoncognito.com/oauth2/token', [
         'grant_type' => 'authorization_code',
         'code' => $grantcode,
-        'redirect_uri' => 'http://localhost:8000',
+        'redirect_uri' => 'https://cognito1.ddns.net',
     ]);
 
     $decodedResponse = json_decode($response);
